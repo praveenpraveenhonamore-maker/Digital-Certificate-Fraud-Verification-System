@@ -1,0 +1,7 @@
+target/
+.vscode/
+.classpath
+.project
+.settings/
+*.log
+*.war
