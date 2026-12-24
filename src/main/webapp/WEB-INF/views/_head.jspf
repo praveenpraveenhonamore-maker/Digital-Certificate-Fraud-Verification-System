@@ -4,7 +4,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CertVerify</title><link rel="stylesheet" href="${ctx}/css/style.css"></head>
-<body><nav><a class="brand" href="${ctx}/">CertVerify</a><a href="${ctx}/verify">Verify Certificate</a>
+<body><nav><a class="brand" href="${ctx}/"><img src="${ctx}/images/logo.png" alt="CertVerify" height="44"></a><a href="${ctx}/verify">Verify Certificate</a>
 <c:choose>
 <c:when test="${sessionScope.user.role == 'INSTITUTION'}"><a href="${ctx}/institution/dashboard">Dashboard</a><a href="${ctx}/institution/issue">Issue</a><a href="${ctx}/institution/certificates">Certificates</a><a href="${ctx}/logout">Logout</a></c:when>
 <c:when test="${sessionScope.user.role == 'ADMIN'}"><a href="${ctx}/admin">Admin Panel</a><a href="${ctx}/logout">Logout</a></c:when>
