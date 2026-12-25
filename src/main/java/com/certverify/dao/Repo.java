@@ -100,6 +100,14 @@ public final class Repo {
         } catch (SQLException e) { throw wrap(e); }
         return out;
     }
+    public static List<Cert> listAll() {
+        List<Cert> out = new ArrayList<>();
+        try (Connection cn = Db.get(); PreparedStatement ps = cn.prepareStatement(CERT_SEL + "ORDER BY c.id DESC");
+             ResultSet r = ps.executeQuery()) {
+            while (r.next()) out.add(cert(r));
+        } catch (SQLException e) { throw wrap(e); }
+        return out;
+    }
     public static boolean revoke(String certificateId, int institutionId) {
         try (Connection cn = Db.get(); PreparedStatement ps = cn.prepareStatement(
                 "UPDATE certificates SET status = 'REVOKED' WHERE certificate_id = ? AND institution_id = ?")) {
